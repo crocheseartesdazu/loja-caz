@@ -1,0 +1,549 @@
+/* ==========================================================
+   CAZ · Crochês e Artes da Zu — vitrine e sacola
+   ========================================================== */
+
+// ⚙️ CONFIGURAÇÕES
+const CONFIG = {
+  // Nome de usuário do WhatsApp (ou número com DDI+DDD, só dígitos, ex.: 5551999999999)
+  whatsapp: "aline.morais.2",
+  instagram: "https://www.instagram.com/crocheseartesdazu",
+  perfilArtesanato: "https://artesanatogaucho.rs.gov.br/zuleide-104059-saoleopoldo",
+};
+
+// 🧺 CATEGORIAS — a ordem aqui é a ordem no site (botões de categoria)
+const CATEGORIAS = {
+  amigurumis:       { nome: "Amigurumis",          curto: "Amigurumis",      desc: "Bonecos e bichinhos de crochê",    icone: "i-amigurumi",       fundo: "" },
+  croche:           { nome: "Crochê",              curto: "Crochê",          desc: "Porta-óculos, brincos e decoração", icone: "i-croche",          fundo: "" },
+  "chaveiros-croche": { nome: "Chaveiros em crochê", curto: "Chaveiros crochê", desc: "Mini amigurumis para levar junto", icone: "i-chaveiro-croche", fundo: "prod__img--verde" },
+  bolsas:           { nome: "Eco bags e bolsas",   curto: "Bolsas",          desc: "Crochê, tecido e personalizadas", icone: "i-bolsa",           fundo: "" },
+  panos:            { nome: "Panos de prato",      curto: "Panos de prato",  desc: "Com barrado de crochê",            icone: "i-pano",            fundo: "prod__img--areia" },
+  mandalas:         { nome: "Mandalas e amuletos", curto: "Mandalas",        desc: "Olho grego, santos e frases para pendurar", icone: "i-boton",   fundo: "" },
+  botons:           { nome: "Botons",              curto: "Botons",          desc: "Com a sua arte ou frase",          icone: "i-boton",           fundo: "prod__img--areia" },
+  papelaria:        { nome: "Papelaria",           curto: "Papelaria",       desc: "Cartões, photo cards, tags e mais", icone: "i-papelaria",      fundo: "prod__img--verde" },
+  canecas:          { nome: "Canecas",             curto: "Canecas",         desc: "Personalizadas para presentear",   icone: "i-caneca",          fundo: "prod__img--verde" },
+  camisetas:        { nome: "Camisetas",           curto: "Camisetas",       desc: "Estampas exclusivas e com nome",   icone: "i-camiseta",        fundo: "" },
+  chaveiros:        { nome: "Chaveiros em feltro", curto: "Chaveiros feltro", desc: "Fofos, leves e únicos",           icone: "i-chaveiro",        fundo: "prod__img--areia" },
+  lembrancinhas:    { nome: "Lembrancinhas",       curto: "Lembrancinhas",   desc: "Para festas e datas especiais",    icone: "i-lembranca",       fundo: "prod__img--verde" },
+};
+
+// 🧶 PRODUTOS — edite à vontade.
+//    • Com "preco": produto pronto, valor fixo, vai direto para a sacola.
+//    • Sem "preco": produto personalizado, entra na sacola como "sob orçamento".
+//    • FOTO: salve em assets/img/produtos/ com o mesmo nome do "id" (ex.: amigurumi-ursinho.jpg).
+//      A primeira foto é a capa: use sempre a que mostra o produto inteiro.
+//      Sem foto, o card mostra o ícone da categoria.
+//    • VÁRIAS FOTOS: use fotos: F("id", 3) para id.jpg, id-2.jpg e id-3.jpg; F("id", 1, true) soma o vídeo id-video.mp4.
+//    • cores: ["Rosa", "Vermelha"] — opções que a cliente escolhe na janela do produto.
+//    • atacado: 10 — mostra "A partir de 10 unidades, consulte o melhor valor".
+//    • destaque: true — aparece entre os 6 produtos em destaque.
+const F = (id, n = 1, video = false) => [
+  ...Array.from({ length: n }, (_, i) => `assets/img/produtos/${id}${i ? `-${i + 1}` : ""}.jpg`),
+  ...(video ? [`assets/img/produtos/${id}-video.mp4`] : []),
+];
+const PRODUTOS = [
+  // Amigurumis
+  { id: "jesus-amigurumi", nome: "Jesus Amigurumi com Ovelhinha", categoria: "amigurumis", desc: "Boneco de Jesus em crochê, com faixa vermelha, sandálias e uma ovelhinha de companhia. Lindo para presentear no Natal, batizado ou primeira comunhão.", tag: "Novidade", fotos: F("jesus-amigurumi", 8) },
+  { id: "amigurumi-ursinho", nome: "Amigurumi Ursinho", categoria: "amigurumis", preco: 89.9, desc: "Ursinho em fio de algodão, 25 cm.", tag: "Mais pedido", fotos: F("amigurumi-ursinho", 2) },
+  { id: "fofinhos", nome: "Fofinhos de Crochê", categoria: "amigurumis", desc: "Bolinhas amigurumi bem macias, com carinhas bordadas, em várias cores. Dá vontade de apertar.", tag: "Novidade", fotos: F("fofinhos", 1, true) },
+  { id: "pintinhos-surpresa", nome: "Pintinho Surpresa", categoria: "chaveiros-croche", preco: 15.99, desc: "Chaveiro de pintinho em crochê. São 10 modelos diferentes e o seu chega surpresa, em embalagem fechada: pode vir o de óculos, o de chapéu, o bravinho, o pretinho e outros.", tag: "Surpresa", fotos: ["assets/img/produtos/pintinhos-surpresa.jpg", "assets/img/produtos/pintinho-amigurumi.jpg"], atacado: 10, destaque: true },
+
+  { id: "leoes-amigurumi", nome: "Leãozinho Amigurumi", categoria: "amigurumis", desc: "Leãozinho em crochê, com juba marrom e patinhas bordadas. Vendido por unidade.", tag: "Novidade", fotos: F("leoes-amigurumi", 3) },
+  { id: "urso-caramelo", nome: "Urso Caramelo Amigurumi", categoria: "amigurumis", desc: "Ursa em crochê amarelo-mostarda e terracota, com olhinhos bordados com cílios.", tag: "Novidade", fotos: F("urso-caramelo", 4) },
+  { id: "coelho-azul", nome: "Coelho Azul Amigurumi", categoria: "amigurumis", desc: "Coelho de orelhas compridas em crochê azul, com barriga e patinhas brancas.", tag: "Novidade", fotos: F("coelho-azul", 2) },
+  { id: "coelhinha-saia", nome: "Coelhinha de Saia", categoria: "amigurumis", desc: "Coelhinha branca em crochê com lacinho e saia de babados rosa-antigo.", tag: "Novidade", fotos: F("coelhinha-saia", 3) },
+
+  // Crochê
+  { id: "porta-oculos", nome: "Porta-óculos de Crochê", categoria: "croche", desc: "Redondo, com fecho de pressão, argola e pingente de franja. Guarda os óculos e fica preso na bolsa.", tag: "Novidade", fotos: F("porta-oculos", 1, true) },
+  { id: "brinco-girassol", nome: "Brinco Girassol de Crochê", categoria: "croche", desc: "Par de brincos de girassol em crochê, leves e coloridos, entregues em cartela da CAZ.", tag: "Novidade", atacado: 10 },
+  { id: "porta-copos-girassol", nome: "Porta-copos Girassol", categoria: "croche", desc: "Jogo de porta-copos em crochê no formato de girassol, em tons de verde e bege.", tag: "Novidade", fotos: F("porta-copos-girassol", 2) },
+  { id: "cesto-coracao", nome: "Cesto Organizador com Coração", categoria: "croche", desc: "Cesto em fio de malha listrado azul e branco, com alças e aplique de coração.", tag: "Novidade", fotos: F("cesto-coracao", 3) },
+  { id: "brinco-petala", nome: "Brinco Pétala com Franja", categoria: "croche", desc: "Brincos de pétala branca com franjinha marrom, entregues em cartela da CAZ.", tag: "Pronta entrega", atacado: 10 },
+  { id: "porta-copos", nome: "Kit Porta-copos", categoria: "croche", preco: 39.9, desc: "Conjunto com 4 peças em barbante cru e vinho.", personalizar: true },
+
+  // Chaveiros
+  { id: "chaveiro-cuia", nome: "Chaveiro Cuia de Chimarrão", categoria: "chaveiros-croche", preco: 29.99, desc: "Cuia em crochê com bomba e erva, presa em argola de chaveiro. Escolha a cor ou peça outra combinação.", tag: "Pronta entrega", fotos: F("chaveiro-cuia", 2), cores: ["Rosa", "Vermelha", "Outra cor (combinar)"], atacado: 5 },
+  { id: "chaveiros-capivara", nome: "Chaveiro Capivara", categoria: "chaveiros-croche", desc: "Capivarinhas em crochê em três cores, com corrente de chaveiro. Escolha a sua.", tag: "Pronta entrega", fotos: F("chaveiros-capivara", 5), cores: ["Creme", "Marrom", "Caramelo"], atacado: 10 },
+  { id: "chaveiro-olho-grego", nome: "Chaveiro Olho Grego", categoria: "chaveiros-croche", desc: "Olho grego em crochê com franja azul e cartão explicando o significado.", tag: "Pronta entrega", fotos: F("chaveiro-olho-grego", 2), atacado: 10 },
+  { id: "chaveiro-hello-kitty", nome: "Chaveiro Hello Kitty", categoria: "chaveiros-croche", preco: 27.99, desc: "Gatinha em crochê com lacinho rosa, presa em argola de chaveiro.", tag: "Pronta entrega", atacado: 10 },
+  { id: "chaveiro-punho-erguido", nome: "Chaveiro Punho Erguido", categoria: "chaveiros-croche", desc: "Chaveiro em crochê de punho erguido, em tons de marrom e caramelo, com cartão do Dia da Consciência Negra.", tag: "Pronta entrega", fotos: F("chaveiro-punho-erguido", 5), atacado: 10 },
+  { id: "chaveiro-amigurumi", nome: "Chaveiro Amigurumi", categoria: "chaveiros-croche", preco: 25, desc: "Bichinhos, frutinhas e florzinhas em crochê.", atacado: 10, personalizar: true },
+  { id: "chaveiro-feltro", nome: "Chaveiro em Feltro", categoria: "chaveiros", preco: 18, desc: "Bichinhos e florzinhas costurados à mão.", atacado: 10, personalizar: true },
+
+  // Bolsas
+  { id: "bolsa-marinho-dourada", nome: "Bolsa Saco Marinho e Dourado", categoria: "bolsas", preco: 179.99, desc: "Bolsa saco em crochê azul-marinho com zigue-zague dourado, alça de fita, fecho com conta de madeira e pingente de franja.", tag: "Novidade", fotos: F("bolsa-marinho-dourada", 4) },
+  { id: "bolsa-roxa", nome: "Bolsa Roxa com Franja", categoria: "bolsas", desc: "Bolsa canelada em crochê roxo vibrante, com alça longa e pingente de franja.", tag: "Novidade", fotos: F("bolsa-roxa", 3) },
+  { id: "bolsa-azul-jeans", nome: "Bolsa Tote Azul Jeans", categoria: "bolsas", desc: "Bolsa tote em fio de malha azul, com fecho de metal, pingente de franja e pezinhos de metal na base.", tag: "Novidade", fotos: F("bolsa-azul-jeans", 3) },
+  { id: "bolsa-azul-corrente", nome: "Bolsa Azul com Corrente", categoria: "bolsas", desc: "Bolsa em crochê azul com brilho, alça de corrente dourada e pingente de franja.", tag: "Novidade", fotos: F("bolsa-azul-corrente", 2) },
+  { id: "bolsa-coral", nome: "Bolsa Coral Degradê", categoria: "bolsas", desc: "Bolsa em fio de malha em listras de coral e rosa, com alça trançada e fechamento com cordão.", tag: "Novidade", fotos: F("bolsa-coral", 2) },
+  { id: "bolsa-cinza", nome: "Bolsa Saco Cinza", categoria: "bolsas", desc: "Bolsa saco ampla em crochê cinza, com alça de nó e pingente de franja.", tag: "Novidade", fotos: F("bolsa-cinza", 3) },
+  { id: "bolsa-marinho", nome: "Bolsa Transversal Marinho", categoria: "bolsas", desc: "Bolsa canelada em crochê azul-marinho, com alça transversal e mosquetões dourados.", tag: "Novidade", fotos: F("bolsa-marinho", 3) },
+  { id: "bolsa-vermelha", nome: "Bolsa Vermelha com Corrente", categoria: "bolsas", desc: "Bolsa canelada em crochê vermelho, com fechos de metal e alça de corrente.", tag: "Novidade" },
+  { id: "bolsa-amarela", nome: "Bolsa Cesto Amarela", categoria: "bolsas", desc: "Bolsa cesto em fio de malha amarelo, com alças de couro, base estruturada e pingente de franja.", tag: "Novidade", fotos: F("bolsa-amarela", 5) },
+  { id: "bolsa-croche", nome: "Bolsa de Crochê", categoria: "bolsas", preco: 149.9, desc: "Bolsa artesanal com alça de madeira e forro.", personalizar: true },
+  { id: "eco-bag", nome: "Eco Bag Personalizada", categoria: "bolsas", desc: "Algodão cru com estampa, nome ou frase.", personalizar: true },
+
+  // Panos de prato
+  { id: "pano-barrado", nome: "Pano de Prato com Barrado", categoria: "panos", preco: 29.9, desc: "Tecido de algodão com barrado de crochê feito à mão.", personalizar: true },
+
+  // Mandalas e amuletos (MDF com botons e franja)
+  { id: "mandala-olho-grego", nome: "Mandala Olho Grego Azul", categoria: "mandalas", desc: "Duas mandalas em MDF com olho grego em azul e pingente de franja azul, para pendurar na porta ou na janela.", tag: "Pronta entrega", fotos: F("mandala-olho-grego", 2) },
+  { id: "mandala-olho-grego-ativado", nome: "Mandala Olho Grego Ativado", categoria: "mandalas", desc: "Mandala em MDF com olho grego e frase de proteção, pingente de franja azul. Vem num cartão de apresentação.", tag: "Pronta entrega", fotos: F("mandala-olho-grego-ativado", 2) },
+  { id: "mandala-sao-jorge", nome: "Mandala São Jorge", categoria: "mandalas", desc: "Mandala em MDF com a imagem de São Jorge e oração, com pingente de franja preta.", tag: "Pronta entrega", fotos: F("mandala-sao-jorge", 2) },
+  { id: "mandala-aparecida", nome: "Mandala Nossa Senhora Aparecida", categoria: "mandalas", desc: "Mandala em MDF com a imagem de Nossa Senhora Aparecida e pingente de franja rosa.", tag: "Pronta entrega" },
+  { id: "mandala-aparecida-oracao", nome: "Mandala Aparecida com Oração", categoria: "mandalas", desc: "Duas mandalas em MDF: Nossa Senhora Aparecida e a oração, com pingente de franja dourada.", tag: "Pronta entrega" },
+  { id: "mandala-santa-ceia", nome: "Mandala Santa Ceia", categoria: "mandalas", desc: "Mandala em MDF com a Santa Ceia colorida e pingente de franja.", tag: "Pronta entrega" },
+  { id: "mandala-orixas", nome: "Mandala Orixás", categoria: "mandalas", desc: "Duas mandalas em MDF com Orixás e a frase “Por onde eu caminho, Orixá vai estar lá”, com franja verde.", tag: "Pronta entrega" },
+  { id: "mandala-girassol", nome: "Mandalas Girassol e Frases", categoria: "mandalas", desc: "Mandalas em MDF com girassol e frases de bem-querer, com franjas coloridas.", tag: "Pronta entrega" },
+
+  // Botons
+  { id: "botons-monte-seu-kit", nome: "Monte seu Kit: 4 Botons", categoria: "botons", preco: 18, desc: "Você escolhe os 4 botons: desenhos, Sanrio, séries, games, anime, frases, fé e muito mais. Passe as fotos para ver alguns modelos. Conte os personagens no WhatsApp.", tag: "Pronta entrega", fotos: [...F("botons-monte-seu-kit", 19), "assets/img/produtos/botons-kit.jpg"], opcao: "estilo", cores: ["Desenhos e personagens", "Sanrio e fofinhos", "Séries e filmes", "Anime e games", "Frases", "Fé", "Misturado"], atacado: 10, destaque: true },
+  { id: "botons-aparecida", nome: "Kit Botons Nossa Senhora Aparecida", categoria: "botons", preco: 18, desc: "Cartela com 4 botons e oração de proteção para a família.", tag: "Pronta entrega", atacado: 10, destaque: true },
+  { id: "botons-olho-grego", nome: "Kit Botons Olho Grego", categoria: "botons", preco: 14.99, desc: "Cartela com 3 botons de olho grego para proteção.", tag: "Pronta entrega", atacado: 10, destaque: true },
+  { id: "botons-bencaos", nome: "Kit Bênçãos Diárias", categoria: "botons", preco: 18, desc: "Cartela com 4 botons de frases de fé e gratidão.", tag: "Pronta entrega", fotos: F("botons-bencaos", 2), atacado: 10, destaque: true },
+  { id: "botons-tudo-vai-dar-certo", nome: "Kit Botons Tudo Vai Dar Certo", categoria: "botons", preco: 18, desc: "Cartela quadrada com 4 botons de girassol e frases positivas.", tag: "Pronta entrega", atacado: 10 },
+  { id: "botons-girassol", nome: "Cartela Botons Girassol", categoria: "botons", preco: 18, desc: "Cartela vertical com 4 botons de girassol, meditação e frases.", tag: "Pronta entrega", atacado: 10 },
+  { id: "botons-orixas", nome: "Kit Botons Orixás", categoria: "botons", preco: 18, desc: "Cartela vertical com 4 botons: Orixás, frase e “Fé”.", tag: "Pronta entrega", atacado: 10 },
+  { id: "botons-naruto", nome: "Kit Botons Naruto", categoria: "botons", preco: 18, desc: "Cartela com 4 botons do Naruto.", tag: "Pronta entrega", fotos: F("botons-naruto", 2), atacado: 10, destaque: true },
+  { id: "botons-one-piece", nome: "Kit Botons One Piece", categoria: "botons", preco: 18, desc: "Cartela com 4 botons de One Piece.", tag: "Pronta entrega", fotos: F("botons-one-piece", 2), atacado: 10 },
+  { id: "botons-demon-slayer", nome: "Kit Botons Demon Slayer", categoria: "botons", preco: 18, desc: "Cartela com 4 botons de Demon Slayer.", tag: "Pronta entrega", fotos: F("botons-demon-slayer", 2), atacado: 10 },
+  { id: "botons-dragon-ball", nome: "Kit Botons Dragon Ball", categoria: "botons", preco: 18, desc: "Cartela com 4 botons de Dragon Ball.", tag: "Pronta entrega", atacado: 10 },
+  { id: "botons-kit", nome: "Botons Personalizados", categoria: "botons", desc: "Kits de 4,5 cm com a arte, foto ou frase que quiser, como o “Você ganhou meu coração”.", atacado: 10 },
+
+  // Personalizados — sob orçamento
+  { id: "photocards", nome: "Photocards", categoria: "papelaria", preco: 2, desc: "Cartinhas de K-pop, anime e artistas para colecionar, trocar e presentear. Você escolhe o tema e os modelos vão sortidos.", tag: "Pronta entrega", fotos: F("photocards", 8), opcao: "tema", cores: ["K-pop", "Anime", "Artistas e ídolos", "Sortido (todos os temas)"], atacado: 20, oferta: "A partir de 20 unidades: R$ 1,00 cada.", ofertaCurta: "20 ou mais: R$ 1,00 cada", precoAtacado: 1 },
+  { id: "tags-personalizadas", nome: "Papelaria Personalizada", categoria: "papelaria", desc: "Cartões, photo cards, marca-páginas, cadernetas pequenas, calendários, tags e etiquetas com o seu tema.", atacado: 10, personalizar: true },
+  { id: "caneca-personalizada", nome: "Caneca Personalizada", categoria: "canecas", desc: "Cerâmica 325 ml com nome, foto ou frase.", personalizar: true },
+  { id: "camiseta-personalizada", nome: "Camiseta Personalizada", categoria: "camisetas", desc: "Estampa exclusiva, com nome ou a arte que você quiser.", personalizar: true },
+  { id: "lembrancinhas-kit", nome: "Lembrancinhas", categoria: "lembrancinhas", desc: "Kits no tema da sua festa ou evento.", atacado: 10, personalizar: true },
+];
+
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const brl = (v) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+const temPreco = (p) => typeof p.preco === "number";
+const linkWhats = (msg) => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`;
+
+/* ---------- Categorias e filtros ---------- */
+// Só os botões de categoria (nome + ícone pequeno), abaixo dos destaques
+function renderCategorias() {
+  $("#filtros").insertAdjacentHTML("beforeend", Object.entries(CATEGORIAS).map(([chave, c]) =>
+    `<button class="filtro" data-filtro="${chave}" role="tab" aria-selected="false"><svg><use href="#${c.icone}"/></svg>${c.curto}</button>`).join(""));
+}
+
+const textoAtacado = (p) => p.oferta || `A partir de ${p.atacado} unidades, consulte o melhor valor.`;
+
+/* ---------- Vitrine ---------- */
+const ehVideo = (src) => /\.(mp4|webm)$/i.test(src);
+const midiasProduto = (p) => p.fotos || [p.imagem || `assets/img/produtos/${p.id}.jpg`];
+
+// Selo no canto da foto quando o produto tem mais de uma imagem ou um vídeo
+function seloMidias(p) {
+  const midias = midiasProduto(p);
+  const fotos = midias.filter((m) => !ehVideo(m)).length;
+  const partes = [fotos > 1 ? `${fotos} fotos` : "", midias.some(ehVideo) ? "vídeo" : ""].filter(Boolean);
+  return partes.length ? `<span class="prod__midias">${partes.join(" + ")}</span>` : "";
+}
+
+// Produto sem foto própria: arte "Personalize" com o ícone da categoria
+function imagemPersonalizar(p) {
+  return `<div class="personalizar" role="img" aria-label="${p.nome}: personalize do seu jeito">
+    <svg class="personalizar__icone" aria-hidden="true"><use href="#${CATEGORIAS[p.categoria].icone}"/></svg>
+    <span class="personalizar__texto">Personalize<small>do seu jeito</small></span>
+  </div>`;
+}
+
+function visualProduto(p) {
+  if (p.personalizar) return imagemPersonalizar(p);
+  const cat = CATEGORIAS[p.categoria];
+  const foto = midiasProduto(p).find((m) => !ehVideo(m));
+  // O ícone fica por baixo; se a foto existir, ela cobre o ícone. Se não existir, some sozinha.
+  return `<svg aria-hidden="true"><use href="#${cat.icone}"/></svg>
+    <img src="${foto}" alt="${p.nome}" loading="lazy" onerror="this.remove()">`;
+}
+
+// Foto do card: com mais de uma foto vira um carrossel (arrastar no celular, setas no computador)
+function fotosCard(p) {
+  const fotos = midiasProduto(p).filter((m) => !ehVideo(m));
+  if (fotos.length < 2) return visualProduto(p);
+  return `
+    <div class="prod__trilho" data-trilho>
+      ${fotos.map((f, n) => `<img src="${f}" alt="${p.nome} — foto ${n + 1}" loading="lazy">`).join("")}
+    </div>
+    <button class="prod__seta prod__seta--ant" data-passar="-1" aria-label="Foto anterior">‹</button>
+    <button class="prod__seta prod__seta--prox" data-passar="1" aria-label="Próxima foto">›</button>
+    <span class="prod__pontos" aria-hidden="true">${fotos.map((_, n) => `<i${n ? "" : ' class="ativo"'}></i>`).join("")}</span>`;
+}
+
+function passarFoto(botao) {
+  const trilho = botao.parentElement.querySelector("[data-trilho]");
+  const total = trilho.children.length;
+  const atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+  const prox = (atual + Number(botao.dataset.passar) + total) % total;
+  trilho.scrollTo({ left: prox * trilho.clientWidth, behavior: "smooth" });
+}
+
+// Botão do card: produto com cores abre a janela para escolher; os outros vão direto para a sacola
+function botaoCard(p) {
+  if (p.cores) return `<button class="prod__add" data-escolher="${p.id}" aria-label="Escolher cor de ${p.nome}"><svg><use href="#i-sacola"/></svg> Escolher</button>`;
+  return temPreco(p)
+    ? `<button class="prod__add" data-add="${p.id}" aria-label="Adicionar ${p.nome} à sacola"><svg><use href="#i-sacola"/></svg> Adicionar</button>`
+    : `<button class="prod__add prod__add--orcamento" data-add="${p.id}" aria-label="Pedir orçamento de ${p.nome}"><svg><use href="#i-sacola"/></svg> Orçar</button>`;
+}
+
+function renderProdutos(filtro = "todos") {
+  const lista = filtro === "todos" ? PRODUTOS.filter((p) => !p.destaque) : PRODUTOS.filter((p) => p.categoria === filtro);
+  $("#gradeProdutos").innerHTML = cardsHTML(lista);
+  $("#gradeDestaques").innerHTML = cardsHTML(PRODUTOS.filter((p) => p.destaque).slice(0, 6));
+  // Pontinhos acompanham a foto visível
+  $$(".prod-grid [data-trilho]").forEach((trilho) => trilho.addEventListener("scroll", () => {
+    const atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
+    trilho.parentElement.querySelectorAll(".prod__pontos i").forEach((ponto, n) => ponto.classList.toggle("ativo", n === atual));
+  }, { passive: true }));
+}
+
+function cardsHTML(lista) {
+  return lista.map((p, i) => {
+    const cat = CATEGORIAS[p.categoria];
+    return `
+      <article class="prod" style="animation-delay:${i * 50}ms">
+        <div class="prod__img ${cat.fundo}">
+          <span class="prod__tag ${temPreco(p) ? "" : "prod__tag--orcamento"}">${p.tag || (temPreco(p) ? "Pronta entrega" : "Personalizado")}</span>
+          ${fotosCard(p)}
+          ${midiasProduto(p).some(ehVideo) ? `<span class="prod__midias">▶ vídeo</span>` : ""}
+        </div>
+        <div class="prod__corpo">
+          <span class="prod__cat">${cat.nome}</span>
+          <h3 class="prod__nome"><button class="prod__abrir" data-abrir="${p.id}">${p.nome}</button></h3>
+          <p class="prod__desc">${p.desc}</p>
+          ${p.cores ? `<p class="prod__cores">${p.cores.length} opções de ${p.opcao || "cor"}</p>` : ""}
+          ${p.atacado ? `<p class="atacado atacado--card">${p.ofertaCurta || `A partir de ${p.atacado} un.: consulte o melhor valor`}</p>` : ""}
+          <div class="prod__base">
+            ${temPreco(p)
+              ? `<span class="prod__preco">${p.personalizar ? "a partir de" : "valor"}<strong>${brl(p.preco)}</strong></span>`
+              : `<span class="prod__preco prod__preco--orcamento">sob<strong>orçamento</strong></span>`}
+            ${botaoCard(p)}
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+/* ---------- Janela do produto ---------- */
+let produtoAberto = null;
+let midiaAtual = 0;
+let focoAntes = null;
+
+function mostrarMidia(i) {
+  const midias = midiasProduto(produtoAberto);
+  midiaAtual = (i + midias.length) % midias.length;
+  const src = midias[midiaAtual];
+  $("#modalPrincipal").innerHTML = produtoAberto.personalizar ? imagemPersonalizar(produtoAberto) : ehVideo(src)
+    ? `<video src="${src}" autoplay muted loop playsinline controls aria-label="Vídeo de ${produtoAberto.nome}"></video>`
+    : `<img src="${src}" alt="${produtoAberto.nome} — foto ${midiaAtual + 1} de ${midias.length}">`;
+  $$("#modalMiniaturas button").forEach((b, n) => b.setAttribute("aria-current", n === midiaAtual));
+  $("#modalContador").textContent = midias.length > 1 ? `${midiaAtual + 1} / ${midias.length}` : "";
+}
+
+function abrirProduto(id) {
+  const p = PRODUTOS.find((x) => x.id === id);
+  if (!p) return;
+  produtoAberto = p;
+  focoAntes = document.activeElement;
+  const cat = CATEGORIAS[p.categoria];
+  const midias = midiasProduto(p);
+
+  $("#modalCat").textContent = cat.nome;
+  $("#modalNome").textContent = p.nome;
+  $("#modalDesc").textContent = p.desc;
+  $("#modalTag").textContent = p.tag || (temPreco(p) ? "Pronta entrega" : "Personalizado");
+  $("#modalPreco").innerHTML = temPreco(p)
+    ? `${p.personalizar ? "a partir de" : "valor"}<strong>${brl(p.preco)}</strong>`
+    : `sob<strong>orçamento</strong>`;
+  $("#modalPreco").classList.toggle("prod__preco--orcamento", !temPreco(p));
+  const add = $("#modalAdd");
+  add.dataset.add = p.id;
+  add.classList.toggle("prod__add--orcamento", !temPreco(p));
+  add.lastChild.textContent = temPreco(p) ? " Adicionar à sacola" : " Pedir orçamento";
+
+  // Cores: a primeira já vem marcada; a escolhida vai junto para a sacola
+  $("#modalCores").hidden = !p.cores;
+  $(".modal__cores-rot").textContent = `Escolha o ${p.opcao || "cor"}`.replace("o cor", "a cor");
+  $("#modalCoresLista").innerHTML = (p.cores || []).map((cor, n) =>
+    `<button class="cor-opcao" role="radio" aria-checked="${n === 0}" data-cor="${cor}">${cor}</button>`).join("");
+  if (p.cores) escolherCor(p.cores[0]);
+
+  $("#modalAtacado").hidden = !p.atacado;
+  if (p.atacado) $("#modalAtacado").textContent = textoAtacado(p);
+  $("#modalWhats").href = linkWhats(`Olá, Zu! Vi no site da CAZ e quero saber mais sobre: ${p.nome} 🧶`);
+  $("#modalNota").textContent = temPreco(p)
+    ? "Peça pronta. A Zu confirma disponibilidade e entrega pelo WhatsApp."
+    : "O valor é combinado com a Zu pelo WhatsApp, conforme cores, quantidade e prazo.";
+
+  $("#modalMiniaturas").innerHTML = midias.length > 1 ? midias.map((m, n) => `
+    <button data-midia="${n}" aria-label="${ehVideo(m) ? "Ver vídeo" : `Ver foto ${n + 1}`}">
+      ${ehVideo(m) ? `<video src="${m}#t=0.5" muted playsinline preload="metadata" aria-hidden="true"></video><span class="modal__play" aria-hidden="true">▶</span>` : `<img src="${m}" alt="" loading="lazy">`}
+    </button>`).join("") : "";
+  $("#modalSetas").hidden = midias.length < 2;
+  mostrarMidia(0);
+
+  $("#modalProduto").hidden = false;
+  $("#modalFundo").hidden = false;
+  document.body.style.overflow = "hidden";
+  $("#fecharModal").focus();
+}
+
+function escolherCor(cor) {
+  $$("#modalCoresLista .cor-opcao").forEach((b) => b.setAttribute("aria-checked", b.dataset.cor === cor));
+  $("#modalAdd").dataset.add = `${produtoAberto.id}::${cor}`;
+}
+
+function fecharProduto() {
+  if ($("#modalProduto").hidden) return;
+  $("#modalProduto").hidden = true;
+  $("#modalFundo").hidden = true;
+  $("#modalPrincipal").innerHTML = "";
+  document.body.style.overflow = "";
+  produtoAberto = null;
+  if (focoAntes) focoAntes.focus();
+}
+
+function aplicarFiltro(filtro) {
+  $$(".filtro").forEach((b) => {
+    const ativo = b.dataset.filtro === filtro;
+    b.classList.toggle("ativo", ativo);
+    b.setAttribute("aria-selected", ativo);
+  });
+  renderProdutos(filtro);
+}
+
+/* ---------- Sacola ---------- */
+const CHAVE = "caz-sacola";
+let sacola = carregar();
+
+function carregar() {
+  try { return JSON.parse(localStorage.getItem(CHAVE)) || {}; } catch { return {}; }
+}
+function salvar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(sacola)); } catch {}
+}
+
+// Reinicia uma animação de CSS que já pode ter rodado antes
+function repetirAnimacao(el, classe) {
+  el.classList.remove(classe); void el.offsetWidth; el.classList.add(classe);
+}
+
+// O símbolo da CAZ (novelo com agulha) sai do botão, gira num arco e cai dentro da sacola
+function voarParaSacola(origem, aoChegar) {
+  const sacolaBtn = $("#abrirSacola");
+  if (!origem || matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return aoChegar();
+
+  const de = origem.getBoundingClientRect();
+  const para = sacolaBtn.getBoundingClientRect();
+  const dx = para.left + para.width / 2 - (de.left + de.width / 2);
+  const dy = para.top + para.height / 2 - (de.top + de.height / 2);
+  const pico = Math.min(dy, 0) - 110; // altura do arco, acima do ponto mais alto
+
+  const voo = document.createElement("div");
+  voo.className = "voo";
+  voo.setAttribute("aria-hidden", "true");
+  voo.innerHTML = `<svg><use href="#novelo"/></svg>`;
+  voo.style.left = `${de.left + de.width / 2}px`;
+  voo.style.top = `${de.top + de.height / 2}px`;
+  document.body.appendChild(voo);
+
+  const pos = (x, y, escala, giro) => `translate(-50%, -50%) translate(${x}px, ${y}px) scale(${escala}) rotate(${giro}deg)`;
+  voo.animate([
+    { transform: pos(0, 0, .3, 0), opacity: 0 },
+    { transform: pos(dx * .08, -50, 1.25, -30), opacity: 1, offset: .18 },
+    { transform: pos(dx * .5, pico * .9 + dy * .2, 1, -200), offset: .55 },
+    { transform: pos(dx, dy, .35, -380), opacity: .85 },
+  ], { duration: 950, easing: "cubic-bezier(.45, 0, .55, 1)" }).finished
+    .catch(() => {})
+    .then(() => { voo.remove(); aoChegar(); });
+}
+
+function adicionar(id, origem) {
+  sacola[id] = (sacola[id] || 0) + 1;
+  salvar();
+  voarParaSacola(origem, () => {
+    renderSacola();
+    repetirAnimacao($("#qtdSacola"), "pulsa");
+    repetirAnimacao($("#abrirSacola"), "recebe");
+  });
+  const p = itemDaChave(id, 1);
+  toast(temPreco(p) ? `${p.nome} adicionado à sacola 🧶` : `${p.nome} adicionado para orçamento 🧶`);
+}
+
+// A chave da sacola é o id do produto, ou "id::cor" quando a cliente escolheu uma cor
+function itemDaChave(chave, qtd) {
+  const [id, cor] = chave.split("::");
+  const p = PRODUTOS.find((x) => x.id === id);
+  if (!p) return null;
+  // Preço de atacado (ex.: photocards a R$ 1,00 a partir de 20), somando todos os modelos do mesmo produto
+  const totalDoProduto = Object.entries(typeof sacola === "object" && sacola ? sacola : {})
+    .filter(([k]) => k.split("::")[0] === id).reduce((t, [, q]) => t + q, 0);
+  const preco = p.precoAtacado && totalDoProduto >= p.atacado ? p.precoAtacado : p.preco;
+  return { ...p, preco, chave, qtd, nome: cor ? `${p.nome} (${cor})` : p.nome };
+}
+
+function alterar(id, delta) {
+  sacola[id] = (sacola[id] || 0) + delta;
+  if (sacola[id] <= 0) delete sacola[id];
+  salvar();
+  renderSacola();
+}
+
+function itensSacola() {
+  return Object.entries(sacola)
+    .map(([chave, qtd]) => itemDaChave(chave, qtd))
+    .filter(Boolean);
+}
+
+function renderSacola() {
+  const itens = itensSacola();
+  const qtdTotal = itens.reduce((s, i) => s + i.qtd, 0);
+  const total = itens.filter(temPreco).reduce((s, i) => s + i.qtd * i.preco, 0);
+  const temOrcamento = itens.some((i) => !temPreco(i));
+  $("#notaOrcamento").hidden = !temOrcamento;
+  $("#qtdSacola").textContent = qtdTotal;
+  $("#totalSacola").textContent = brl(total);
+  $("#finalizar").setAttribute("aria-disabled", !itens.length);
+  atualizarLinkPedido();
+
+  $("#itensSacola").innerHTML = itens.length
+    ? itens.map((i) => `
+        <div class="item">
+          <div class="item__img">${visualProduto(i)}</div>
+          <div>
+            <div class="item__nome">${i.nome}</div>
+            <div class="item__preco">${temPreco(i) ? `${i.personalizar ? "a partir de " : ""}${brl(i.preco)} cada` : "Sob orçamento"}</div>
+            ${i.atacado && i.qtd >= i.atacado ? `<div class="item__atacado">${i.ofertaCurta ? `${i.qtd} unidades: ${i.ofertaCurta}` : `${i.qtd} unidades: a Zu responde com o melhor valor`}</div>` : ""}
+          </div>
+          <div class="item__qtd">
+            <button data-menos="${i.chave}" aria-label="Diminuir">−</button>
+            <span>${i.qtd}</span>
+            <button data-mais="${i.chave}" aria-label="Aumentar">+</button>
+          </div>
+        </div>`).join("")
+    : `<div class="sacola__vazia"><svg><use href="#novelo"/></svg>Sua sacola está vazia.<br>Que tal escolher algo feito à mão?</div>`;
+}
+
+function abrirSacola(abrir = true) {
+  $("#sacola").classList.toggle("aberta", abrir);
+  $("#sacola").setAttribute("aria-hidden", !abrir);
+  $("#sacolaFundo").hidden = !abrir;
+  document.body.style.overflow = abrir ? "hidden" : "";
+}
+
+// O botão de envio é um link de verdade para o WhatsApp; o endereço é refeito a cada mudança.
+function atualizarLinkPedido() {
+  const itens = itensSacola();
+  const prontos = itens.filter(temPreco);
+  const orcar = itens.filter((i) => !temPreco(i));
+  const total = prontos.reduce((s, i) => s + i.qtd * i.preco, 0);
+  const obs = $("#obsPedido").value.trim();
+  const msg = [
+    "Olá, Zu! Vim pelo site da CAZ 🧶",
+    ...(prontos.length ? ["", "*Produtos prontos:*", ...prontos.map((i) => `• ${i.qtd}x ${i.nome} — ${brl(i.qtd * i.preco)}`), `Total: ${brl(total)}`] : []),
+    ...(orcar.length ? ["", "*Gostaria de um orçamento para:*", ...orcar.map((i) => `• ${i.qtd}x ${i.nome}`)] : []),
+    ...(itens.some((i) => i.atacado && i.qtd >= i.atacado) ? ["", "Como é uma quantidade maior, gostaria de saber o melhor valor."] : []),
+    "", "Se for minha primeira compra (acima de R$ 100,00), gostaria de usar os 5% de desconto.",
+    obs ? `\nDetalhes: ${obs}` : "",
+  ].join("\n");
+  $("#finalizar").href = linkWhats(msg);
+}
+
+/* ---------- Utilidades ---------- */
+let tempoToast;
+function toast(texto) {
+  const t = $("#toast");
+  t.textContent = texto;
+  t.classList.add("visivel");
+  clearTimeout(tempoToast);
+  tempoToast = setTimeout(() => t.classList.remove("visivel"), 2400);
+}
+
+/* ---------- Eventos ---------- */
+document.addEventListener("click", (e) => {
+  const midia = e.target.closest("[data-midia]");
+  if (midia) return mostrarMidia(Number(midia.dataset.midia));
+  const seta = e.target.closest("[data-passar]");
+  if (seta) return passarFoto(seta);
+  const escolher = e.target.closest("[data-escolher]");
+  if (escolher) return abrirProduto(escolher.dataset.escolher);
+  const cor = e.target.closest("[data-cor]");
+  if (cor) return escolherCor(cor.dataset.cor);
+  const alvo = e.target.closest("[data-add],[data-mais],[data-menos]");
+  if (!alvo) {
+    // Clique em qualquer parte do card (fora do botão de adicionar) abre o produto
+    const card = e.target.closest(".prod");
+    if (card) abrirProduto(card.querySelector("[data-abrir]").dataset.abrir);
+    return;
+  }
+  if (alvo.dataset.add) adicionar(alvo.dataset.add, alvo);
+  if (alvo.dataset.mais) alterar(alvo.dataset.mais, 1);
+  if (alvo.dataset.menos) alterar(alvo.dataset.menos, -1);
+});
+
+renderCategorias();
+$$(".filtro").forEach((b) => b.addEventListener("click", () => aplicarFiltro(b.dataset.filtro)));
+
+$("#abrirSacola").addEventListener("click", () => abrirSacola(true));
+$("#fecharSacola").addEventListener("click", () => abrirSacola(false));
+$("#sacolaFundo").addEventListener("click", () => abrirSacola(false));
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape") { fecharProduto(); abrirSacola(false); }
+  if (produtoAberto && e.key === "ArrowRight") mostrarMidia(midiaAtual + 1);
+  if (produtoAberto && e.key === "ArrowLeft") mostrarMidia(midiaAtual - 1);
+});
+$("#fecharModal").addEventListener("click", fecharProduto);
+$("#modalFundo").addEventListener("click", fecharProduto);
+$("#modalAnterior").addEventListener("click", () => mostrarMidia(midiaAtual - 1));
+$("#modalProxima").addEventListener("click", () => mostrarMidia(midiaAtual + 1));
+$("#finalizar").addEventListener("click", (e) => { if (!itensSacola().length) e.preventDefault(); });
+$("#obsPedido").addEventListener("input", atualizarLinkPedido);
+$$("[data-whats]").forEach((a) => {
+  a.href = linkWhats(a.dataset.whats);
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+const btnMenu = $("#btnMenu");
+btnMenu.addEventListener("click", () => {
+  const aberto = $("#nav").classList.toggle("aberto");
+  btnMenu.setAttribute("aria-expanded", aberto);
+});
+$$("#nav a").forEach((a) => a.addEventListener("click", () => {
+  $("#nav").classList.remove("aberto");
+  btnMenu.setAttribute("aria-expanded", false);
+}));
+
+$("#linkInsta").href = CONFIG.instagram;
+$$("[data-perfil]").forEach((a) => (a.href = CONFIG.perfilArtesanato));
+$("#ano").textContent = new Date().getFullYear();
+
+renderProdutos();
+renderSacola();
+
+/* ---------- Animação de entrada ao rolar ---------- */
+(() => {
+  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const obs = new IntersectionObserver((entradas) => {
+    entradas.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const el = e.target;
+      el.classList.add("visto");
+      obs.unobserve(el);
+      // devolve as transições próprias do elemento (hover) depois de aparecer
+      el.addEventListener("transitionend", () => {
+        el.classList.remove("revelar", "visto");
+        el.style.transitionDelay = "";
+      }, { once: true });
+    });
+  }, { threshold: 0.15 });
+  $$(".secao__cabeca, .cat, .passo, .cliente, .sobre__imagem, .sobre__texto, .contato__inner").forEach((el, i) => {
+    el.classList.add("revelar");
+    el.style.transitionDelay = `${(i % 4) * 80}ms`;
+    obs.observe(el);
+  });
+})();

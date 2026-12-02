@@ -1,0 +1,7 @@
+# Só vai para o GitHub o que o site usa
+.claude/
+montar-artefato.js
+assets/img/Fotos-Site-Melhorar/
+assets/img/etiquetas/
+assets/img/logos-caz.*
+assets/img/produtos/LEIA-ME.txt
