@@ -13,7 +13,7 @@ const CONFIG = {
 // 🧺 CATEGORIAS — a ordem aqui é a ordem no site (botões de categoria)
 const CATEGORIAS = {
   amigurumis:       { nome: "Amigurumis",          curto: "Amigurumis",      desc: "Bonecos e bichinhos de crochê",    icone: "i-amigurumi",       fundo: "" },
-  croche:           { nome: "Crochê",              curto: "Crochê",          desc: "Porta-óculos, brincos e decoração", icone: "i-croche",          fundo: "" },
+  croche:           { nome: "Crochê",              curto: "Crochê",          desc: "Porta-óculos, porta-copos e decoração", icone: "i-croche",          fundo: "" },
   acessorios:       { nome: "Acessórios",          curto: "Acessórios",      desc: "Colares, brincos e pulseiras com linha de crochê", icone: "i-croche", fundo: "" },
   "chaveiros-croche": { nome: "Chaveiros em crochê", curto: "Chaveiros crochê", desc: "Mini amigurumis para levar junto", icone: "i-chaveiro-croche", fundo: "prod__img--verde" },
   bolsas:           { nome: "Eco bags e bolsas",   curto: "Bolsas",          desc: "Crochê, tecido e personalizadas", icone: "i-bolsa",           fundo: "" },
@@ -55,10 +55,8 @@ const PRODUTOS = [
 
   // Crochê
   { id: "porta-oculos", nome: "Porta-óculos de Crochê", categoria: "croche", desc: "Redondo, com fecho de pressão, argola e pingente de franja. Guarda os óculos e fica preso na bolsa.", tag: "Novidade", fotos: F("porta-oculos", 1, true) },
-  { id: "brinco-girassol", nome: "Brinco Girassol de Crochê", categoria: "croche", desc: "Par de brincos de girassol em crochê, leves e coloridos, entregues em cartela da CAZ.", tag: "Novidade", atacado: 10 },
   { id: "porta-copos-girassol", nome: "Porta-copos Girassol", categoria: "croche", desc: "Jogo de porta-copos em crochê no formato de girassol, em tons de verde e bege.", tag: "Novidade", fotos: F("porta-copos-girassol", 2) },
   { id: "cesto-coracao", nome: "Cesto Organizador com Coração", categoria: "croche", desc: "Cesto em fio de malha listrado azul e branco, com alças e aplique de coração.", tag: "Novidade", fotos: F("cesto-coracao", 3) },
-  { id: "brinco-petala", nome: "Brinco Pétala com Franja", categoria: "croche", desc: "Brincos de pétala branca com franjinha marrom, entregues em cartela da CAZ.", tag: "Pronta entrega", atacado: 10 },
   { id: "porta-copos", nome: "Kit Porta-copos", categoria: "croche", preco: 39.9, desc: "Conjunto com 4 peças em barbante cru e vinho.", personalizar: true },
 
   // Chaveiros
@@ -101,7 +99,9 @@ const PRODUTOS = [
   { id: "brinco-gota-buzios", nome: "Brinco Gota Dourada com Búzios", categoria: "acessorios", desc: "Brinco com gota dourada trabalhada, correntinhas e conchas búzios nas pontas. Detalhes em metal dourado.", tag: "Novidade", fotos: F("brinco-gota-buzios", 1, true), destaque: true },
   { id: "brinco-buzios-dourado", nome: "Brinco Búzios com Linha Dourada", categoria: "acessorios", desc: "Brinco em cascata com linha de crochê dourada e conchas búzios naturais.", tag: "Novidade", fotos: F("brinco-buzios-dourado") },
   { id: "brinco-madreperola", nome: "Brinco Concha Madrepérola", categoria: "acessorios", desc: "Brinco de concha madrepérola com franjas de miçangas marrons, leve e cheio de brilho natural.", tag: "Novidade", fotos: F("brinco-madreperola") },
-  { id: "colar-olho-grego", nome: "Colar Olho Grego Dourado", categoria: "acessorios", desc: "Colar com corrente dourada e pingente de olho grego esmaltado com cílios, para proteção e estilo.", tag: "Novidade", fotos: F("colar-olho-grego", 2) },
+  { id: "colar-olho-grego", nome: "Colar Olho Grego Dourado", categoria: "acessorios", desc: "Colar com corrente feita em linha de crochê dourada, com leve brilho, e pingente de olho grego esmaltado com cílios (bijuteria). Proteção e estilo.", tag: "Novidade", fotos: F("colar-olho-grego", 2) },
+  { id: "brinco-girassol", nome: "Brinco Girassol de Crochê", categoria: "acessorios", desc: "Par de brincos de girassol em crochê, leves e coloridos, entregues em cartela da CAZ.", tag: "Novidade", atacado: 10 },
+  { id: "brinco-petala", nome: "Brinco Pétala com Franja", categoria: "acessorios", desc: "Brincos de pétala branca com franjinha marrom, entregues em cartela da CAZ.", tag: "Pronta entrega", atacado: 10 },
 
   // Botons
   { id: "botons-monte-seu-kit", nome: "Monte seu Kit: 4 Botons", categoria: "botons", preco: 18, desc: "Você escolhe os 4 botons: desenhos, Sanrio, séries, games, anime, frases, fé e muito mais. Passe as fotos para ver alguns modelos. Conte os personagens no WhatsApp.", tag: "Pronta entrega", fotos: [...F("botons-monte-seu-kit", 19), "assets/img/produtos/botons-kit.jpg"], opcao: "estilo", cores: ["Desenhos e personagens", "Sanrio e fofinhos", "Séries e filmes", "Anime e games", "Frases", "Fé", "Misturado"], atacado: 10, destaque: true },
