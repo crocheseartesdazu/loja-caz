@@ -14,6 +14,7 @@ const CONFIG = {
 const CATEGORIAS = {
   amigurumis:       { nome: "Amigurumis",          curto: "Amigurumis",      desc: "Bonecos e bichinhos de crochê",    icone: "i-amigurumi",       fundo: "" },
   croche:           { nome: "Crochê",              curto: "Crochê",          desc: "Porta-óculos, brincos e decoração", icone: "i-croche",          fundo: "" },
+  acessorios:       { nome: "Acessórios",          curto: "Acessórios",      desc: "Colares, brincos e pulseiras com linha de crochê", icone: "i-croche", fundo: "" },
   "chaveiros-croche": { nome: "Chaveiros em crochê", curto: "Chaveiros crochê", desc: "Mini amigurumis para levar junto", icone: "i-chaveiro-croche", fundo: "prod__img--verde" },
   bolsas:           { nome: "Eco bags e bolsas",   curto: "Bolsas",          desc: "Crochê, tecido e personalizadas", icone: "i-bolsa",           fundo: "" },
   panos:            { nome: "Panos de prato",      curto: "Panos de prato",  desc: "Com barrado de crochê",            icone: "i-pano",            fundo: "prod__img--areia" },
@@ -94,6 +95,13 @@ const PRODUTOS = [
   { id: "mandala-santa-ceia", nome: "Mandala Santa Ceia", categoria: "mandalas", desc: "Mandala em MDF com a Santa Ceia colorida e pingente de franja.", tag: "Pronta entrega" },
   { id: "mandala-orixas", nome: "Mandala Orixás", categoria: "mandalas", desc: "Duas mandalas em MDF com Orixás e a frase “Por onde eu caminho, Orixá vai estar lá”, com franja verde.", tag: "Pronta entrega" },
   { id: "mandala-girassol", nome: "Mandalas Girassol e Frases", categoria: "mandalas", desc: "Mandalas em MDF com girassol e frases de bem-querer, com franjas coloridas.", tag: "Pronta entrega" },
+
+  // Acessórios
+  { id: "conjunto-buzios", nome: "Conjunto Búzios: Colar, Brinco e Pulseira", categoria: "acessorios", desc: "Conjunto feito com linha de crochê e conchas búzios naturais: colar, par de brincos em cascata e pulseira. Peças leves, com acabamento feito à mão.", tag: "Novidade", fotos: F("conjunto-buzios", 3, true), destaque: true },
+  { id: "brinco-gota-buzios", nome: "Brinco Gota Dourada com Búzios", categoria: "acessorios", desc: "Brinco com gota dourada trabalhada, correntinhas e conchas búzios nas pontas. Detalhes em metal dourado.", tag: "Novidade", fotos: F("brinco-gota-buzios", 1, true), destaque: true },
+  { id: "brinco-buzios-dourado", nome: "Brinco Búzios com Linha Dourada", categoria: "acessorios", desc: "Brinco em cascata com linha de crochê dourada e conchas búzios naturais.", tag: "Novidade", fotos: F("brinco-buzios-dourado") },
+  { id: "brinco-madreperola", nome: "Brinco Concha Madrepérola", categoria: "acessorios", desc: "Brinco de concha madrepérola com franjas de miçangas marrons, leve e cheio de brilho natural.", tag: "Novidade", fotos: F("brinco-madreperola") },
+  { id: "colar-olho-grego", nome: "Colar Olho Grego Dourado", categoria: "acessorios", desc: "Colar com corrente dourada e pingente de olho grego esmaltado com cílios, para proteção e estilo.", tag: "Novidade", fotos: F("colar-olho-grego", 2) },
 
   // Botons
   { id: "botons-monte-seu-kit", nome: "Monte seu Kit: 4 Botons", categoria: "botons", preco: 18, desc: "Você escolhe os 4 botons: desenhos, Sanrio, séries, games, anime, frases, fé e muito mais. Passe as fotos para ver alguns modelos. Conte os personagens no WhatsApp.", tag: "Pronta entrega", fotos: [...F("botons-monte-seu-kit", 19), "assets/img/produtos/botons-kit.jpg"], opcao: "estilo", cores: ["Desenhos e personagens", "Sanrio e fofinhos", "Séries e filmes", "Anime e games", "Frases", "Fé", "Misturado"], atacado: 10, destaque: true },
@@ -191,9 +199,10 @@ function botaoCard(p) {
 }
 
 function renderProdutos(filtro = "todos") {
-  const lista = filtro === "todos" ? PRODUTOS.filter((p) => !p.destaque) : PRODUTOS.filter((p) => p.categoria === filtro);
+  const destaques = PRODUTOS.filter((p) => p.destaque).slice(0, 6);
+  const lista = filtro === "todos" ? PRODUTOS.filter((p) => !destaques.includes(p)) : PRODUTOS.filter((p) => p.categoria === filtro);
   $("#gradeProdutos").innerHTML = cardsHTML(lista);
-  $("#gradeDestaques").innerHTML = cardsHTML(PRODUTOS.filter((p) => p.destaque).slice(0, 6));
+  $("#gradeDestaques").innerHTML = cardsHTML(destaques);
   // Pontinhos acompanham a foto visível
   $$(".prod-grid [data-trilho]").forEach((trilho) => trilho.addEventListener("scroll", () => {
     const atual = Math.round(trilho.scrollLeft / trilho.clientWidth);
