@@ -14,6 +14,7 @@ const CONFIG = {
 const CATEGORIAS = {
   amigurumis:       { nome: "Amigurumis",          curto: "Amigurumis",      desc: "Bonecos e bichinhos de crochê",    icone: "i-amigurumi",       fundo: "" },
   croche:           { nome: "Crochê",              curto: "Crochê",          desc: "Porta-óculos, porta-copos e decoração", icone: "i-croche",          fundo: "" },
+  chinelos:         { nome: "Chinelos",            curto: "Chinelos",        desc: "Chinelos com tiras trançadas à mão. Também por encomenda", icone: "i-croche", fundo: "" },
   acessorios:       { nome: "Acessórios",          curto: "Acessórios",      desc: "Colares, brincos e pulseiras com linha de crochê", icone: "i-croche", fundo: "" },
   "chaveiros-croche": { nome: "Chaveiros em crochê", curto: "Chaveiros crochê", desc: "Mini amigurumis para levar junto", icone: "i-chaveiro-croche", fundo: "prod__img--verde" },
   bolsas:           { nome: "Eco bags e bolsas",   curto: "Bolsas",          desc: "Crochê, tecido e personalizadas", icone: "i-bolsa",           fundo: "" },
@@ -93,6 +94,13 @@ const PRODUTOS = [
   { id: "mandala-santa-ceia", nome: "Mandala Santa Ceia", categoria: "mandalas", desc: "Mandala em MDF com a Santa Ceia colorida e pingente de franja.", tag: "Pronta entrega" },
   { id: "mandala-orixas", nome: "Mandala Orixás", categoria: "mandalas", desc: "Duas mandalas em MDF com Orixás e a frase “Por onde eu caminho, Orixá vai estar lá”, com franja verde.", tag: "Pronta entrega" },
   { id: "mandala-girassol", nome: "Mandalas Girassol e Frases", categoria: "mandalas", desc: "Mandalas em MDF com girassol e frases de bem-querer, com franjas coloridas.", tag: "Pronta entrega" },
+
+  // Chinelos
+  { id: "chinelo-preto-argola", nome: "Chinelo Preto com Argola de Madeira", categoria: "chinelos", desc: "Chinelo com tira grossa trançada à mão em fio de algodão preto e argola de madeira na frente. Elegante e combina com tudo. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-preto-argola", 2) },
+  { id: "chinelo-cru-micangas", nome: "Chinelo Cru com Miçangas de Madeira", categoria: "chinelos", desc: "Trama aberta em fio de algodão cru, com miçangas de madeira nas laterais e solado caramelo. Clima de praia. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-cru-micangas", 2) },
+  { id: "chinelo-rosa-micangas", nome: "Chinelo Rosa com Miçangas", categoria: "chinelos", desc: "Tira em fio cru com uma fileira de miçangas de madeira, sobre solado rosa claro. Delicado e cheio de charme. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-rosa-micangas", 2) },
+  { id: "chinelo-lilas-croche", nome: "Chinelo Lilás com Crochê Cru", categoria: "chinelos", desc: "Crochê grosso em fio de algodão cru sobre solado lilás. Macio, confortável e alegre. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-lilas-croche", 2) },
+  { id: "chinelo-prata-amarrar", nome: "Chinelo Prata de Amarrar", categoria: "chinelos", desc: "Trama em cordão metalizado prata, com tiras longas para amarrar no tornozelo, e solado preto. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-prata-amarrar", 2) },
 
   // Acessórios
   { id: "conjunto-buzios", nome: "Conjunto Búzios: Colar, Brinco e Pulseira", categoria: "acessorios", desc: "Conjunto feito com linha de crochê e conchas búzios naturais: colar, par de brincos em cascata e pulseira. Peças leves, com acabamento feito à mão.", tag: "Novidade", fotos: F("conjunto-buzios", 3, true), destaque: true },
