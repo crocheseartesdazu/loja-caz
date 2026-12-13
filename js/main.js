@@ -69,8 +69,9 @@ const PRODUTOS = [
   { id: "chaveiro-punho-erguido", nome: "Chaveiro Punho Erguido", categoria: "chaveiros-croche", desc: "Chaveiro em crochê de punho erguido, em tons de marrom e caramelo, com cartão do Dia da Consciência Negra.", tag: "Pronta entrega", fotos: F("chaveiro-punho-erguido", 5), atacado: 10 },
   { id: "chaveiro-amigurumi", nome: "Chaveiro Amigurumi", categoria: "chaveiros-croche", preco: 25, desc: "Bichinhos, frutinhas e florzinhas em crochê.", atacado: 10, personalizar: true },
   { id: "chaveiro-patrick", nome: "Chaveiro Patrick", categoria: "chaveiros-croche", desc: "O Patrick em crochê, com sunga verde e mosquetão. Olha a parte de trás, que é a melhor.", tag: "Novidade", fotos: F("chaveiro-patrick", 3) },
+  { id: "chaveiro-patrick-biquini", nome: "Chaveiro Patrick de Biquíni", categoria: "chaveiros-croche", desc: "O Patrick em crochê de biquíni lilás com lacinho nas costas e mosquetão. Pronto pro verão.", tag: "Novidade", fotos: F("chaveiro-patrick-biquini", 3) },
   { id: "ratinhos-croche", nome: "Chaveiro Ratinho", categoria: "chaveiros-croche", desc: "Ratinho pequenininho de crochê, cinza com orelhinhas e focinho rosa, bigodes e cordão para pendurar. Também fazemos em outras cores.", tag: "Novidade", fotos: F("ratinhos-croche") },
-  { id: "chaveiros-bonequinhos", nome: "Chaveiros Bonequinhos", categoria: "chaveiros-croche", desc: "Bonequinhos de crochê com perninhas compridas e cordão para pendurar: porquinho e outros personagens divertidos.", tag: "Novidade", fotos: F("chaveiros-bonequinhos") },
+  { id: "chaveiros-bonequinhos", nome: "Chaveiros Bonequinhos", categoria: "chaveiros-croche", desc: "Bonequinhos de crochê com perninhas compridas e cordão para pendurar: porquinho e outros personagens divertidos.", tag: "Novidade", fotos: F("chaveiros-bonequinhos", 2) },
   { id: "chaveiro-feltro", nome: "Chaveiro em Feltro", categoria: "chaveiros", preco: 18, desc: "Bichinhos e florzinhas costurados à mão.", atacado: 10, personalizar: true },
 
   // Bolsas
