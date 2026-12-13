@@ -44,7 +44,7 @@ const F = (id, n = 1, video = false) => [
 ];
 const PRODUTOS = [
   // Amigurumis
-  { id: "jesus-amigurumi", nome: "Jesus Amigurumi com Ovelhinha", categoria: "amigurumis", desc: "Boneco de Jesus em crochê, com faixa vermelha, sandálias e uma ovelhinha de companhia. Lindo para presentear no Natal, batizado ou primeira comunhão.", tag: "Novidade", fotos: F("jesus-amigurumi", 8) },
+  { id: "jesus-amigurumi", nome: "Jesus Amigurumi com Ovelhinha", categoria: "amigurumis", desc: "Boneco de Jesus em crochê, com faixa vermelha, sandálias e uma ovelhinha de companhia. Lindo para presentear no Natal, batizado ou primeira comunhão.", tag: "Novidade", fotos: F("jesus-amigurumi", 8), destaque: true },
   { id: "amigurumi-ursinho", nome: "Amigurumi Ursinho", categoria: "amigurumis", preco: 89.9, desc: "Ursinho em fio de algodão, 25 cm.", tag: "Mais pedido", fotos: F("amigurumi-ursinho", 2) },
   { id: "fofinhos", nome: "Fofinhos de Crochê", categoria: "amigurumis", desc: "Bolinhas amigurumi bem macias, com carinhas bordadas, em várias cores. Dá vontade de apertar.", tag: "Novidade", fotos: F("fofinhos", 1, true) },
   { id: "pintinhos-surpresa", nome: "Pintinho Surpresa", categoria: "chaveiros-croche", preco: 29.9, desc: "Chaveiro de pintinho em crochê. São 10 modelos diferentes e o seu chega surpresa, em embalagem fechada: pode vir o de óculos, o de chapéu, o bravinho, o pretinho e outros.", tag: "Surpresa", fotos: ["assets/img/produtos/pintinhos-surpresa.jpg", "assets/img/produtos/pintinho-amigurumi.jpg"], atacado: 10, destaque: true },
@@ -96,14 +96,14 @@ const PRODUTOS = [
   { id: "mandala-girassol", nome: "Mandalas Girassol e Frases", categoria: "mandalas", desc: "Mandalas em MDF com girassol e frases de bem-querer, com franjas coloridas.", tag: "Pronta entrega" },
 
   // Chinelos
-  { id: "chinelo-preto-argola", nome: "Chinelo Preto com Argola de Madeira", categoria: "chinelos", desc: "Chinelo com tira grossa trançada à mão em fio de algodão preto e argola de madeira na frente. Elegante e combina com tudo. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-preto-argola", 2) },
+  { id: "chinelo-preto-argola", nome: "Chinelo Preto com Argola de Madeira", categoria: "chinelos", desc: "Chinelo com tira grossa trançada à mão em fio de algodão preto e argola de madeira na frente. Elegante e combina com tudo. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-preto-argola", 2), destaque: true },
   { id: "chinelo-cru-micangas", nome: "Chinelo Cru com Miçangas de Madeira", categoria: "chinelos", desc: "Trama aberta em fio de algodão cru, com miçangas de madeira nas laterais e solado caramelo. Clima de praia. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-cru-micangas", 2) },
   { id: "chinelo-rosa-micangas", nome: "Chinelo Rosa com Miçangas", categoria: "chinelos", desc: "Tira em fio cru com uma fileira de miçangas de madeira, sobre solado rosa claro. Delicado e cheio de charme. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-rosa-micangas", 2) },
   { id: "chinelo-lilas-croche", nome: "Chinelo Lilás com Crochê Cru", categoria: "chinelos", desc: "Crochê grosso em fio de algodão cru sobre solado lilás. Macio, confortável e alegre. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-lilas-croche", 2) },
   { id: "chinelo-prata-amarrar", nome: "Chinelo Prata de Amarrar", categoria: "chinelos", desc: "Trama em cordão metalizado prata, com tiras longas para amarrar no tornozelo, e solado preto. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-prata-amarrar", 2) },
 
   // Acessórios
-  { id: "conjunto-buzios", nome: "Conjunto Búzios: Colar, Brinco e Pulseira", categoria: "acessorios", desc: "Conjunto feito com linha de crochê e conchas búzios naturais: colar, par de brincos em cascata e pulseira. Peças leves, com acabamento feito à mão.", tag: "Novidade", fotos: F("conjunto-buzios", 3, true), destaque: true },
+  { id: "conjunto-buzios", nome: "Conjunto Búzios: Colar, Brinco e Pulseira", categoria: "acessorios", desc: "Conjunto feito com linha de crochê e conchas búzios naturais: colar, par de brincos em cascata e pulseira. Peças leves, com acabamento feito à mão.", tag: "Novidade", fotos: F("conjunto-buzios", 3, true) },
   { id: "brinco-gota-buzios", nome: "Brinco Gota Dourada com Búzios", categoria: "acessorios", desc: "Brinco com gota dourada trabalhada, correntinhas e conchas búzios nas pontas. Detalhes em metal dourado.", tag: "Novidade", fotos: F("brinco-gota-buzios", 1, true), destaque: true },
   { id: "brinco-buzios-dourado", nome: "Brinco Búzios com Linha Dourada", categoria: "acessorios", desc: "Brinco em cascata com linha de crochê dourada e conchas búzios naturais.", tag: "Novidade", fotos: F("brinco-buzios-dourado") },
   { id: "brinco-madreperola", nome: "Brinco Concha Madrepérola", categoria: "acessorios", desc: "Brinco de concha madrepérola com franjas de miçangas marrons, leve e cheio de brilho natural.", tag: "Novidade", fotos: F("brinco-madreperola") },
@@ -113,7 +113,7 @@ const PRODUTOS = [
 
   // Botons
   { id: "botons-monte-seu-kit", nome: "Monte seu Kit: 4 Botons", categoria: "botons", preco: 18, desc: "Você escolhe os 4 botons: desenhos, Sanrio, séries, games, anime, frases, fé e muito mais. Passe as fotos para ver alguns modelos. Conte os personagens no WhatsApp.", tag: "Pronta entrega", fotos: [...F("botons-monte-seu-kit", 19), "assets/img/produtos/botons-kit.jpg"], opcao: "estilo", cores: ["Desenhos e personagens", "Sanrio e fofinhos", "Séries e filmes", "Anime e games", "Frases", "Fé", "Misturado"], atacado: 10, destaque: true },
-  { id: "botons-aparecida", nome: "Kit Botons Nossa Senhora Aparecida", categoria: "botons", preco: 18, desc: "Cartela com 4 botons e oração de proteção para a família.", tag: "Pronta entrega", atacado: 10, destaque: true },
+  { id: "botons-aparecida", nome: "Kit Botons Nossa Senhora Aparecida", categoria: "botons", preco: 18, desc: "Cartela com 4 botons e oração de proteção para a família.", tag: "Pronta entrega", atacado: 10 },
   { id: "botons-olho-grego", nome: "Kit Botons Olho Grego", categoria: "botons", preco: 14.99, desc: "Cartela com 3 botons de olho grego para proteção.", tag: "Pronta entrega", atacado: 10, destaque: true },
   { id: "botons-bencaos", nome: "Kit Bênçãos Diárias", categoria: "botons", preco: 18, desc: "Cartela com 4 botons de frases de fé e gratidão.", tag: "Pronta entrega", fotos: F("botons-bencaos", 2), atacado: 10, destaque: true },
   { id: "botons-tudo-vai-dar-certo", nome: "Kit Botons Tudo Vai Dar Certo", categoria: "botons", preco: 18, desc: "Cartela quadrada com 4 botons de girassol e frases positivas.", tag: "Pronta entrega", atacado: 10 },
