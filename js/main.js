@@ -85,7 +85,8 @@ const PRODUTOS = [
   { id: "feltro-cachorrinho", nome: "Cachorrinho de Feltro", categoria: "chaveiros", desc: "Cachorrinho peludinho de feltro, todo costurado à mão, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-cachorrinho", 3) },
   { id: "feltro-hello-kitty", nome: "Hello Kitty de Feltro", categoria: "chaveiros", desc: "Hello Kitty de feltro com lacinho rosa de bolinhas e macacão lilás, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-hello-kitty", 2) },
   { id: "feltro-nossa-senhora", nome: "Nossa Senhora Aparecida de Feltro", categoria: "chaveiros", desc: "Nossa Senhora Aparecida de feltro com manto azul, coroa, florzinhas e pérolas. Costurada à mão.", tag: "Novidade", fotos: F("feltro-nossa-senhora", 2) },
-  { id: "feltro-jesus", nome: "Jesus de Feltro", categoria: "chaveiros", desc: "Jesus de feltro com coração vermelho e auréola dourada, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-jesus") },
+  { id: "feltro-jesus", nome: "Jesus de Feltro", categoria: "chaveiros", desc: "Jesus de feltro com coração vermelho e auréola dourada, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-jesus", 2) },
+  { id: "feltro-frida", nome: "Frida de Feltro", categoria: "chaveiros", desc: "Frida de feltro com coroa de rosas coloridas, brinquinhos de pérola e cordãozinho para pendurar. Costurada à mão.", tag: "Novidade", fotos: F("feltro-frida") },
   { id: "feltro-natal", nome: "Enfeites de Natal de Feltro", categoria: "chaveiros", desc: "Papai Noel, Grinch e biscoitinho de gengibre de feltro para pendurar na árvore ou presentear.", tag: "Novidade", fotos: F("feltro-natal", 3) },
 
   // Bolsas
