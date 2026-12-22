@@ -24,7 +24,7 @@ const CATEGORIAS = {
   papelaria:        { nome: "Papelaria",           curto: "Papelaria",       desc: "Cartões, photo cards, tags e mais", icone: "i-papelaria",      fundo: "prod__img--verde" },
   canecas:          { nome: "Canecas",             curto: "Canecas",         desc: "Personalizadas para presentear",   icone: "i-caneca",          fundo: "prod__img--verde" },
   camisetas:        { nome: "Camisetas",           curto: "Camisetas",       desc: "Estampas exclusivas e com nome",   icone: "i-camiseta",        fundo: "" },
-  chaveiros:        { nome: "Chaveiros em feltro", curto: "Chaveiros feltro", desc: "Fofos, leves e únicos",           icone: "i-chaveiro",        fundo: "prod__img--areia" },
+  chaveiros:        { nome: "Feltro", curto: "Feltro", desc: "Chaveiros, santinhos e enfeites costurados à mão",           icone: "i-chaveiro",        fundo: "prod__img--areia" },
   lembrancinhas:    { nome: "Lembrancinhas",       curto: "Lembrancinhas",   desc: "Para festas e datas especiais",    icone: "i-lembranca",       fundo: "prod__img--verde" },
 };
 
@@ -81,6 +81,12 @@ const PRODUTOS = [
   { id: "chaveiro-amor-mora-aqui", nome: "Chaveiro O Amor Mora Aqui", categoria: "chaveiros-croche", desc: "Bonequinho de crochê abraçando um boton com a frase “O amor mora aqui”.", tag: "Novidade", fotos: F("chaveiro-amor-mora-aqui") },
   { id: "chaveiro-cruz", nome: "Chaveiro Cruz com Manto", categoria: "chaveiros-croche", desc: "Cruz de crochê com manto vermelho e coraçãozinho brilhante. Em marrom ou bege, com alça para pendurar.", tag: "Novidade", fotos: F("chaveiro-cruz", 4) },
   { id: "chaveiro-feltro", nome: "Chaveiro em Feltro", categoria: "chaveiros", preco: 18, desc: "Bichinhos e florzinhas costurados à mão.", atacado: 10, personalizar: true },
+  { id: "feltro-gatinho", nome: "Chaveiro Gatinho de Feltro", categoria: "chaveiros", desc: "Gatinho de feltro costurado à mão, com lacinho de cetim e argola de chaveiro. Tem em cinza, branco, malhado e laranja.", tag: "Novidade", fotos: F("feltro-gatinho", 9) },
+  { id: "feltro-cachorrinho", nome: "Cachorrinho de Feltro", categoria: "chaveiros", desc: "Cachorrinho peludinho de feltro, todo costurado à mão, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-cachorrinho", 3) },
+  { id: "feltro-hello-kitty", nome: "Hello Kitty de Feltro", categoria: "chaveiros", desc: "Hello Kitty de feltro com lacinho rosa de bolinhas e macacão lilás, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-hello-kitty", 2) },
+  { id: "feltro-nossa-senhora", nome: "Nossa Senhora Aparecida de Feltro", categoria: "chaveiros", desc: "Nossa Senhora Aparecida de feltro com manto azul, coroa, florzinhas e pérolas. Costurada à mão.", tag: "Novidade", fotos: F("feltro-nossa-senhora", 2) },
+  { id: "feltro-jesus", nome: "Jesus de Feltro", categoria: "chaveiros", desc: "Jesus de feltro com coração vermelho e auréola dourada, com fitinha para pendurar.", tag: "Novidade", fotos: F("feltro-jesus") },
+  { id: "feltro-natal", nome: "Enfeites de Natal de Feltro", categoria: "chaveiros", desc: "Papai Noel, Grinch e biscoitinho de gengibre de feltro para pendurar na árvore ou presentear.", tag: "Novidade", fotos: F("feltro-natal", 3) },
 
   // Bolsas
   { id: "bolsa-marinho-dourada", nome: "Bolsa Saco Marinho e Dourado", categoria: "bolsas", preco: 179.99, desc: "Bolsa saco em crochê azul-marinho com zigue-zague dourado, alça de fita, fecho com conta de madeira e pingente de franja.", tag: "Novidade", fotos: F("bolsa-marinho-dourada", 4) },
