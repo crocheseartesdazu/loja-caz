@@ -123,6 +123,7 @@ const PRODUTOS = [
   { id: "mandala-santa-ceia", nome: "Mandala Santa Ceia", categoria: "mandalas", desc: "Mandala em MDF com a Santa Ceia colorida e pingente de franja.", tag: "Pronta entrega" },
   { id: "mandala-orixas", nome: "Mandala Orixás", categoria: "mandalas", desc: "Duas mandalas em MDF com Orixás e a frase “Por onde eu caminho, Orixá vai estar lá”, com franja verde.", tag: "Pronta entrega" },
   { id: "mandala-girassol", nome: "Mandalas Girassol e Frases", categoria: "mandalas", desc: "Mandalas em MDF com girassol e frases de bem-querer, com franjas coloridas.", tag: "Pronta entrega" },
+  { id: "guirlanda-ao-entrar-sair", nome: "Guirlanda Ao Entrar e Ao Sair", categoria: "mandalas", desc: "Par de guirlandas de porta em palha com franjas, folhagens e florzinhas, com as frases “Ao entrar, Deus te abençoe” e “Ao sair, Deus te acompanhe”. Unidas por fita de juta para pendurar.", tag: "Novidade", fotos: F("guirlanda-ao-entrar-sair", 3) },
 
   // Chinelos
   { id: "chinelo-preto-argola", nome: "Chinelo Preto com Argola de Madeira", categoria: "chinelos", desc: "Chinelo com tira grossa trançada à mão em fio de algodão preto e argola de madeira na frente. Elegante e combina com tudo. Também fazemos por encomenda, na cor e numeração que você quiser.", tag: "Novidade", fotos: F("chinelo-preto-argola", 2), destaque: true },
