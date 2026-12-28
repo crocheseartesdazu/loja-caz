@@ -178,7 +178,7 @@ const PRODUTOS = [
   { id: "botons-kit", nome: "Botons Personalizados", categoria: "botons", desc: "Kits de 4,5 cm com a arte, foto ou frase que quiser, como o “Você ganhou meu coração”.", atacado: 10 },
 
   // Personalizados — sob orçamento
-  { id: "photocards", nome: "Photocards", categoria: "papelaria", preco: 2, desc: "Cartinhas de K-pop, anime e artistas para colecionar, trocar e presentear. Você escolhe o tema e os modelos vão sortidos.", tag: "Pronta entrega", fotos: F("photocards", 8), opcao: "tema", cores: ["K-pop", "Anime", "Artistas e ídolos", "Sortido (todos os temas)"], atacado: 20, oferta: "A partir de 20 unidades: R$ 1,00 cada.", ofertaCurta: "20 ou mais: R$ 1,00 cada", precoAtacado: 1 },
+  { id: "photocards", nome: "Photocards", categoria: "papelaria", preco: 2, desc: "Cartinhas de K-pop, anime e artistas para colecionar, trocar e presentear. Você escolhe o tema e os modelos vão sortidos.", tag: "Pronta entrega", fotos: F("photocards", 9), opcao: "tema", cores: ["K-pop", "Anime", "Artistas e ídolos", "Sortido (todos os temas)"], atacado: 20, oferta: "A partir de 20 unidades: R$ 1,00 cada.", ofertaCurta: "20 ou mais: R$ 1,00 cada", precoAtacado: 1 },
   { id: "tags-personalizadas", nome: "Papelaria Personalizada", categoria: "papelaria", desc: "Cartões, photo cards, marca-páginas, cadernetas pequenas, calendários, tags e etiquetas com o seu tema.", atacado: 10, personalizar: true },
   { id: "caneca-personalizada", nome: "Caneca Personalizada", categoria: "canecas", desc: "Cerâmica 325 ml com nome, foto ou frase.", personalizar: true },
   { id: "camiseta-personalizada", nome: "Camiseta Personalizada", categoria: "camisetas", desc: "Estampa exclusiva, com nome ou a arte que você quiser.", personalizar: true },
