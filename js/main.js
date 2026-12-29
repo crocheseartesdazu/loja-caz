@@ -75,6 +75,8 @@ const PRODUTOS = [
 
   // Crochê
   { id: "porta-oculos", nome: "Porta-óculos de Crochê", categoria: "croche", desc: "Redondo, com fecho de pressão, argola e pingente de franja. Guarda os óculos e fica preso na bolsa.", tag: "Novidade", fotos: [...F("porta-oculos", 1, true), "assets/img/produtos/porta-oculos-2.jpg"] },
+  { id: "porta-copos-flores", nome: "Porta-copos de Flores", categoria: "croche", desc: "Porta-copos em crochê com centro cru e borda de florzinhas em relevo. Vende avulso ou em jogo, nas cores que você preferir.", tag: "Novidade", cores: ["Pink", "Branco", "Vermelho", "Laranja", "Roxo", "Amarelo", "Lilás", "Rosa-pink", "Cores sortidas"], fotos: F("porta-copos-flores", 5) },
+  { id: "buque-croche-maes", nome: "Buquê de Flores de Crochê", categoria: "croche", desc: "Buquê de florzinhas de crochê num cone de papel com a frase “Você é a melhor mãe do mundo”. Flores que não murcham, para presentear a mãe. Combina com caneca e porta-copos de flores.", tag: "Novidade", fotos: ["assets/img/produtos/buque-croche-maes.jpg", "assets/img/produtos/porta-copos-flores-5.jpg"] },
   { id: "porta-copos-girassol", nome: "Porta-copos Girassol", categoria: "croche", desc: "Jogo de porta-copos em crochê no formato de girassol, em tons de verde e bege.", tag: "Novidade", fotos: F("porta-copos-girassol", 2) },
   { id: "cesto-coracao", nome: "Cesto Organizador com Coração", categoria: "croche", desc: "Cesto em fio de malha listrado azul e branco, com alças e aplique de coração.", tag: "Novidade", fotos: F("cesto-coracao", 3) },
   { id: "porta-copos", nome: "Kit Porta-copos", categoria: "croche", preco: 39.9, desc: "Conjunto com 4 peças em barbante cru e vinho.", personalizar: true },
